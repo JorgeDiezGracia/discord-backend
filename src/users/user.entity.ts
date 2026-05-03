@@ -29,9 +29,9 @@ export class User {
   @CreateDateColumn()
   createdAt: Date;
 
-  @OneToMany(() => Guild, guild => guild.owner)
-  guilds: Guild[];
+  @OneToMany(() => Guild, guild => guild.owner, { cascade: true, onDelete: 'CASCADE' })
+guilds: Guild[];
 
-  @OneToMany(() => Message, message => message.author)
-  messages: Message[];
+@OneToMany(() => Message, message => message.author, { cascade: true, onDelete: 'CASCADE' })
+messages: Message[];
 }
